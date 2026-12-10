@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="demo_consecutive" type="id" />
+    <item name="fragment_container" type="id" />
+    <item name="tab_root" type="id" />
+    <!-- Fragment 里的滚动控件用固定 id，重建后才能恢复各自的滚动位置 -->
+    <item name="tab_scroll_1" type="id" />
+    <item name="tab_scroll_2" type="id" />
+    <item name="tab_scroll_3" type="id" />
+    <item name="tab_scroll_4" type="id" />
+</resources>

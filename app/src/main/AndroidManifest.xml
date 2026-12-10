@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:label="NestedRv Demo"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <!-- 总测试页面：每种演示一个入口 -->
+        <activity
+            android:name=".DemoHubActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".consecutive.ConsecutiveActivity"
+            android:exported="false" />
+        <activity
+            android:name=".consecutive.ConsecutiveFragmentsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".consecutive.ConsecutiveScenarioActivity"
+            android:exported="false" />
+        <activity
+            android:name=".compose.ComposeConsecutiveActivity"
+            android:exported="false" />
+    </application>
+</manifest>

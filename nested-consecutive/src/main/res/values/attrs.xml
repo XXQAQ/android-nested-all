@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="ConsecutiveLayout_Layout">
+        <!-- 是否吸顶，默认 false -->
+        <attr name="layout_isSticky" format="boolean" />
+        <!--
+            子 View 是一个包裹布局时，指定它内部真正负责纵向滚动的控件 id。
+            例如 LinearLayout（标题 + RecyclerView）作为直接子 View，这里填 RecyclerView 的 id。
+            优先级高于 ConsecutiveScrollChild 接口。
+        -->
+        <attr name="layout_scrollChild" format="reference" />
+    </declare-styleable>
+</resources>

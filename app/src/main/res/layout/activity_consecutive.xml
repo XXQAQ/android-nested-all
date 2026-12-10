@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ECEFF1"
+    android:orientation="vertical">
+
+    <!-- 跳转按钮（代码里按区块生成） -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/buttons"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="2dp" />
+    </HorizontalScrollView>
+
+    <TextView
+        android:id="@+id/stats"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#263238"
+        android:fontFamily="monospace"
+        android:padding="6dp"
+        android:textColor="#B2FF59"
+        android:textSize="11sp" />
+
+    <com.xq.nested.consecutive.ConsecutiveLayout
+        android:id="@+id/consecutive"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- 1. 普通控件 -->
+        <TextView
+            android:id="@+id/header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#90CAF9"
+            android:padding="16dp"
+            android:tag="头部"
+            android:text="① 头部（普通控件）\n\n在这里拖动：由容器接管手势，精确驱动下面的各个子控件。\n在列表上拖动：列表自己处理（原生拖动、侧滑删除、点击），松手后的惯性由容器用一条轨迹完成。\n\n点击列表项会弹出提示：惯性滚动中按下应该只停住、不弹提示。"
+            android:textColor="#0D47A1"
+            android:textSize="14sp" />
+
+        <!-- 2. 线性列表：高度不固定，可侧滑删除 -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/listLinear"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:tag="线性列表" />
+
+        <TextView
+            style="@style/StickyTitle"
+            android:background="#FFB74D"
+            android:text="吸顶 1 · 横向列表 + NestedScrollView"
+            app:layout_isSticky="true" />
+
+        <!-- 3. 横向列表：不参与纵向连贯滚动 -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/listHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:background="#FFFFFF"
+            android:tag="横向列表" />
+
+        <!-- 4. NestedScrollView -->
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFDE7"
+            android:tag="NestedScrollView">
+
+            <TextView
+                android:id="@+id/nsvText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="16dp"
+                android:textColor="#424242"
+                android:textSize="14sp" />
+        </androidx.core.widget.NestedScrollView>
+
+        <TextView
+            style="@style/StickyTitle"
+            android:background="#81C784"
+            android:text="吸顶 2 · 网格"
+            app:layout_isSticky="true" />
+
+        <!-- 5. 网格：3 列，带整行标题 -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/listGrid"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:tag="网格" />
+
+        <TextView
+            style="@style/StickyTitle"
+            android:background="#CE93D8"
+            android:text="吸顶 3 · 瀑布流 / 短列表"
+            app:layout_isSticky="true" />
+
+        <!-- 6. 瀑布流：2 列，高度不固定 -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/listStaggered"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:tag="瀑布流" />
+
+        <!-- 7. 短列表：不足一屏，不能滚动，当普通控件处理 -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/listShort"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:tag="短列表" />
+
+        <TextView
+            style="@style/StickyTitle"
+            android:background="#F48FB1"
+            android:text="吸顶 4 · 嵌套容器 / 倒序 / 长列表"
+            app:layout_isSticky="true" />
+
+        <!-- 8. 嵌套的 ConsecutiveLayout：内层有自己的头部、列表、尾部 -->
+        <com.xq.nested.consecutive.ConsecutiveLayout
+            android:id="@+id/inner"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#FFF3E0"
+            android:tag="嵌套容器">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#FFCC80"
+                android:padding="16dp"
+                android:text="内层容器的头部：内层是另一个 ConsecutiveLayout，内外两层通过嵌套滑动接力。"
+                android:textColor="#E65100" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/listInner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:background="#FFCC80"
+                android:gravity="center"
+                android:text="内层容器的尾部"
+                android:textColor="#E65100" />
+        </com.xq.nested.consecutive.ConsecutiveLayout>
+
+        <!-- 9. 倒序列表（聊天式）：reverseLayout，整页滚到这里时从视觉顶部开始 -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/listReverse"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:tag="倒序列表" />
+
+        <!-- 10. 包裹布局：标题 + 列表，用 layout_scrollChild 指定内部真正滚动的控件 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#E8EAF6"
+            android:orientation="vertical"
+            android:tag="包裹的列表"
+            app:layout_scrollChild="@id/listWrapped">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#9FA8DA"
+                android:padding="12dp"
+                android:text="包裹布局里的标题（不是吸顶）：容器通过 app:layout_scrollChild 找到下面的列表。列表滚动时这个标题一直留在它上方；按在标题上拖动由容器接管。"
+                android:textColor="#1A237E"
+                android:textSize="13sp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/listWrapped"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <!-- 11. 长列表：800 项，压测预取和惯性 -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/listLong"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:tag="长列表" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:background="#B0BEC5"
+            android:gravity="center"
+            android:tag="底部"
+            android:text="底部（普通控件）"
+            android:textColor="#263238" />
+    </com.xq.nested.consecutive.ConsecutiveLayout>
+</LinearLayout>
